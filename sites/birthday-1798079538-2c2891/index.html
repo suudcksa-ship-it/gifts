@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="تجربة عيد ميلاد سينمائية خاصة">
+<title>عيد ميلاد سعيد — BIRTHDAY STUDIO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg:#080808;
+    --panel:#111;
+    --white:#f5f2eb;
+    --muted:#929292;
+    --silver:#c5c5c5;
+    --line:rgba(255,255,255,.15);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    background:var(--bg);
+    color:var(--white);
+    font-family:'Cairo',sans-serif;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:20;
+    pointer-events:none;
+    opacity:.10;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+}
+
+body::after {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:19;
+    pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.65) 100%);
+}
+
+#particles {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.7;
+}
+
+nav {
+    position:absolute;
+    top:0;
+    right:0;
+    left:0;
+    z-index:10;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 7%;
+    border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo {
+    letter-spacing:4px;
+    font-size:11px;
+    color:#aaa;
+    direction:ltr;
+}
+
+.nav-label {
+    color:#777;
+    font-size:11px;
+    letter-spacing:2px;
+}
+
+.hero {
+    position:relative;
+    z-index:1;
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 22px 80px;
+    overflow:hidden;
+}
+
+.hero::before {
+    content:"";
+    position:absolute;
+    width:min(80vw,700px);
+    height:min(80vw,700px);
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:50%;
+    box-shadow:
+        0 0 100px rgba(255,255,255,.035),
+        inset 0 0 100px rgba(255,255,255,.025);
+    animation:orbit 35s linear infinite;
+}
+
+.hero::after {
+    content:"";
+    position:absolute;
+    width:min(65vw,520px);
+    height:min(65vw,520px);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:50%;
+}
+
+@keyframes orbit {
+    to { transform:rotate(360deg); }
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:900px;
+}
+
+.eyebrow {
+    color:#aaa;
+    letter-spacing:5px;
+    font-size:10px;
+    margin-bottom:30px;
+}
+
+.hero h1 {
+    font-family:'Amiri',serif;
+    font-weight:400;
+    font-size:clamp(65px,13vw,150px);
+    line-height:1.2;
+    color:#f4f1e9;
+    text-shadow:0 10px 60px rgba(255,255,255,.12);
+    overflow-wrap:anywhere;
+}
+
+.hero-line {
+    width:80px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#ddd,transparent);
+    margin:30px auto;
+}
+
+.hero-message {
+    font-size:clamp(13px,2vw,17px);
+    color:#aaa;
+    font-weight:300;
+    line-height:2.2;
+    max-width:600px;
+    margin:auto;
+}
+
+.hero-date {
+    margin-top:35px;
+    font-size:11px;
+    color:#888;
+    letter-spacing:3px;
+    direction:ltr;
+}
+
+.scroll-hint {
+    position:absolute;
+    bottom:35px;
+    font-size:10px;
+    letter-spacing:3px;
+    color:#777;
+    animation:float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform:translateY(8px); }
+}
+
+section {
+    position:relative;
+    z-index:1;
+    padding:120px 7%;
+}
+
+.section-top {
+    text-align:center;
+    margin-bottom:65px;
+}
+
+.section-number {
+    font-size:10px;
+    letter-spacing:4px;
+    color:#777;
+    direction:ltr;
+}
+
+.section-title {
+    font-family:'Amiri',serif;
+    font-size:clamp(40px,7vw,75px);
+    font-weight:400;
+    margin-top:10px;
+}
+
+.section-subtitle {
+    color:#777;
+    font-size:12px;
+    margin-top:12px;
+}
+
+.age-section {
+    background:linear-gradient(180deg,#0b0b0b,#101010,#0b0b0b);
+    text-align:center;
+}
+
+.age-number {
+    font-family:'Amiri',serif;
+    font-size:clamp(75px,15vw,150px);
+    line-height:1;
+    color:#eee;
+    direction:ltr;
+}
+
+.age-caption {
+    color:#888;
+    margin-top:20px;
+    font-size:13px;
+}
+
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:18px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.gallery-item {
+    position:relative;
+    grid-column:span 4;
+    min-height:300px;
+    overflow:hidden;
+    background:#171717;
+    border:1px solid rgba(255,255,255,.1);
+    cursor:pointer;
+}
+
+.gallery-item:nth-child(3n+1) {
+    grid-column:span 7;
+}
+
+.gallery-item:nth-child(3n+2) {
+    grid-column:span 5;
+}
+
+.gallery-item img {
+    width:100%;
+    height:100%;
+    min-height:300px;
+    object-fit:cover;
+    filter:grayscale(100%) contrast(1.08);
+    transition:transform 1s,filter 1s;
+}
+
+.gallery-item:hover img {
+    transform:scale(1.06);
+    filter:grayscale(30%);
+}
+
+.gallery-item::after {
+    content:"MEMORY";
+    position:absolute;
+    bottom:17px;
+    left:18px;
+    font-size:9px;
+    letter-spacing:4px;
+    color:white;
+    text-shadow:0 2px 8px #000;
+    direction:ltr;
+}
+
+.no-photos {
+    grid-column:1/-1;
+    border:1px solid var(--line);
+    padding:65px 20px;
+    text-align:center;
+    color:#777;
+    font-family:'Amiri',serif;
+    font-size:25px;
+}
+
+.cake-section {
+    text-align:center;
+    background:
+        radial-gradient(ellipse at center,rgba(255,255,255,.055),transparent 65%);
+}
+
+.cake-stage {
+    width:280px;
+    height:250px;
+    margin:35px auto 15px;
+    position:relative;
+    perspective:900px;
+}
+
+.cake {
+    position:absolute;
+    width:210px;
+    height:105px;
+    bottom:30px;
+    left:35px;
+    transform-style:preserve-3d;
+    transform:rotateX(8deg);
+}
+
+.cake-layer {
+    position:absolute;
+    left:0;
+    width:210px;
+    height:65px;
+    border-radius:50%;
+    background:linear-gradient(90deg,#777,#eee 45%,#888);
+    box-shadow:inset 0 -12px 20px rgba(0,0,0,.25),0 10px 20px #000;
+}
+
+.cake-layer.base {
+    bottom:0;
+    height:75px;
+}
+
+.cake-layer.top {
+    bottom:45px;
+    width:175px;
+    left:17px;
+    height:58px;
+    background:linear-gradient(90deg,#999,#fff,#999);
+}
+
+.cake-top {
+    position:absolute;
+    width:175px;
+    height:55px;
+    border-radius:50%;
+    background:linear-gradient(120deg,#eee,#777 80%);
+    left:17px;
+    bottom:75px;
+}
+
+.candle {
+    position:absolute;
+    width:8px;
+    height:45px;
+    background:linear-gradient(90deg,#777,#fff,#888);
+    bottom:125px;
+    left:101px;
+    border-radius:3px;
+}
+
+.flame {
+    position:absolute;
+    width:17px;
+    height:25px;
+    bottom:168px;
+    left:97px;
+    background:radial-gradient(ellipse at 50% 70%,#fff 0%,#ddd 35%,#888 65%,transparent 75%);
+    border-radius:50% 50% 40% 40%;
+    filter:drop-shadow(0 0 15px rgba(255,255,255,.7));
+    animation:flicker .8s infinite alternate;
+    transform-origin:bottom;
+}
+
+@keyframes flicker {
+    from { transform:rotate(-5deg) scale(.9); }
+    to { transform:rotate(5deg) scale(1.08); }
+}
+
+.cake.off .flame {
+    display:none;
+}
+
+.cake-button,.action-button {
+    border:1px solid rgba(255,255,255,.45);
+    background:transparent;
+    color:#eee;
+    padding:14px 28px;
+    font-family:'Cairo',sans-serif;
+    font-size:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cake-button:hover,.action-button:hover {
+    background:#eee;
+    color:#111;
+}
+
+.cake-note {
+    margin-top:20px;
+    font-size:12px;
+    color:#777;
+}
+
+.message-section {
+    background:#101010;
+    text-align:center;
+}
+
+.message-card {
+    max-width:760px;
+    margin:auto;
+    padding:65px 35px;
+    border:1px solid rgba(255,255,255,.13);
+    position:relative;
+    background:linear-gradient(145deg,rgba(255,255,255,.035),transparent);
+}
+
+.message-card::before,.message-card::after {
+    content:"";
+    position:absolute;
+    width:30px;
+    height:30px;
+    border-color:#aaa;
+    border-style:solid;
+}
+
+.message-card::before {
+    top:15px;
+    right:15px;
+    border-width:1px 1px 0 0;
+}
+
+.message-card::after {
+    bottom:15px;
+    left:15px;
+    border-width:0 0 1px 1px;
+}
+
+.message-text {
+    font-family:'Amiri',serif;
+    font-size:clamp(22px,4vw,35px);
+    line-height:2.1;
+    color:#ddd;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.audio-section {
+    text-align:center;
+}
+
+.audio-player {
+    max-width:550px;
+    margin:auto;
+    padding:35px;
+    border:1px solid var(--line);
+    background:linear-gradient(135deg,#171717,#0c0c0c);
+}
+
+.disc {
+    width:110px;
+    height:110px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    border:1px solid #777;
+    background:repeating-radial-gradient(circle,#111 0 3px,#222 4px 5px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 0 35px rgba(255,255,255,.06);
+}
+
+.disc::after {
+    content:"";
+    width:18px;
+    height:18px;
+    background:#aaa;
+    border-radius:50%;
+    border:5px solid #333;
+}
+
+audio {
+    width:100%;
+    margin-top:20px;
+    filter:grayscale(1);
+}
+
+.audio-caption {
+    color:#999;
+    font-size:12px;
+}
+
+.final-section {
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:radial-gradient(ellipse at center,#1a1a1a,#080808 70%);
+}
+
+.final-inner h2 {
+    font-family:'Amiri',serif;
+    font-size:clamp(45px,9vw,100px);
+    font-weight:400;
+}
+
+.final-inner p {
+    color:#999;
+    margin-top:20px;
+    line-height:2;
+}
+
+.final-star {
+    color:#ddd;
+    font-size:25px;
+    margin-bottom:30px;
+}
+
+footer {
+    position:relative;
+    z-index:1;
+    text-align:center;
+    border-top:1px solid var(--line);
+    padding:25px;
+    color:#555;
+    font-size:9px;
+    letter-spacing:3px;
+    direction:ltr;
+}
+
+.lightbox {
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:rgba(0,0,0,.95);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.lightbox.show {
+    display:flex;
+}
+
+.lightbox img {
+    max-width:100%;
+    max-height:85vh;
+    object-fit:contain;
+    filter:grayscale(100%);
+}
+
+.close-lightbox {
+    position:absolute;
+    top:20px;
+    left:25px;
+    color:white;
+    font-size:30px;
+    background:none;
+    border:0;
+    cursor:pointer;
+}
+
+@media(max-width:650px) {
+    nav { padding:20px 6%; }
+    section { padding:90px 6%; }
+    .gallery { display:block; }
+    .gallery-item { min-height:250px; margin-bottom:15px; }
+    .gallery-item img { min-height:250px; }
+    .message-card { padding:55px 20px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+    <div class="logo">BIRTHDAY STUDIO</div>
+    <div class="nav-label">A SPECIAL DAY · A SPECIAL STORY</div>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">A DAY TO REMEMBER</div>
+        <h1 id="personName"></h1>
+        <div class="hero-line"></div>
+        <p class="hero-message" id="introMessage"></p>
+        <div class="hero-date" id="dateText"></div>
+    </div>
+    <div class="scroll-hint">SCROLL TO DISCOVER ↓</div>
+</header>
+
+<section class="age-section" id="ageSection">
+    <div class="section-top">
+        <div class="section-number">01 — ANOTHER CHAPTER</div>
+        <h2 class="section-title">حكاية عمر جديدة</h2>
+        <p class="section-subtitle">كل عام يحمل حكاية تستحق أن تُروى</p>
+    </div>
+
+    <div class="age-number" id="ageNumber">—</div>
+    <div class="age-caption">عاماً من الحكايات والذكريات</div>
+</section>
+
+<section id="memories">
+    <div class="section-top">
+        <div class="section-number">02 — THE ARCHIVE</div>
+        <h2 class="section-title">من أرشيف الذكريات</h2>
+        <p class="section-subtitle">لحظات صغيرة، ومعانٍ كبيرة</p>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="cake-section">
+    <div class="section-top">
+        <div class="section-number">03 — MAKE A WISH</div>
+        <h2 class="section-title">أمنية هذا العام</h2>
+        <p class="section-subtitle">هناك لحظة واحدة لا تكتمل إلا بك</p>
+    </div>
+
+    <div class="cake-stage">
+        <div class="cake" id="cake">
+            <div class="cake-layer base"></div>
+            <div class="cake-layer top"></div>
+            <div class="cake-top"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <button class="cake-button" id="blowButton">
+        أطفئ الشمعة وتمنَّ أمنية
+    </button>
+
+    <div class="cake-note" id="cakeNote">
+        خذ لحظة، وفكّر بأمنية جميلة.
+    </div>
+</section>
+
+<section class="message-section">
+    <div class="section-top">
+        <div class="section-number">04 — A LETTER FOR YOU</div>
+        <h2 class="section-title">رسالة من القلب</h2>
+    </div>
+
+    <div class="message-card">
+        <p class="message-text" id="mainMessage"></p>
+    </div>
+</section>
+
+<section class="audio-section" id="audioSection">
+    <div class="section-top">
+        <div class="section-number">05 — A VOICE TO REMEMBER</div>
+        <h2 class="section-title">صوت يحمل ذكرى</h2>
+        <p class="section-subtitle">استمع إلى هذه الرسالة متى أردت</p>
+    </div>
+
+    <div class="audio-player" id="audioPlayer">
+        <div class="disc"></div>
+        <div class="audio-caption">A PRIVATE MESSAGE</div>
+        <audio id="audioElement" controls></audio>
+    </div>
+</section>
+
+<section class="final-section">
+    <div class="final-inner">
+        <div class="final-star">✦</div>
+        <div class="section-number">THE STORY CONTINUES</div>
+        <h2 id="finalName"></h2>
+        <p>
+            ليس هذا مجرد يوم في التقويم،<br>
+            بل بداية فصل جديد من الحكاية.
+        </p>
+        <div class="hero-line"></div>
+        <p>كل عام وأنت بخير.</p>
+    </div>
+</section>
+
+<footer>
+    BIRTHDAY STUDIO — MADE TO REMEMBER
+</footer>
+
+<div class="lightbox" id="lightbox">
+    <button class="close-lightbox" id="closeLightbox">×</button>
+    <img id="lightboxImage" alt="Memory">
+</div>
+
+<script>
+const DATA = {"name": "EMA", "date": "2003-12-25", "message": "اليوم يومك يوم اكبر معاقة ف قناتي \nا A SPECIAL DAY\n ويا هلا بيومك\nما بطول بالكلام لأن بعض الناس لهم مكانة ما يحتاج لها شرح\nسنة جديدة تُضاف ل عمرك وامنيات كثيرة عساها تصير لك واقع \nكل عام وانتي بخير \nكل عام وانتي مميزة بحضورك \nكل عام وانتي محققة امانيك \nكل عام وضحتك ما تفارقك\nكل عام ونتي سعادة وامل للي حولك\nوعساها سنة خير عليك وتحققين فيها امانيك واحلامك وتتوفقين ف دربك وحياتك ودراستك ويقسم لك كل خير وسعادة\n\nودمتَ دايماً مصدر إلهام وسعادة لمن حولك\n ونصيحة ل بداية عام جديد لك \nاهتمي ف الحاضر بتصنعي المستقبل لا العكس\nوختام العبارة:\nارقِ بنفسكِ وخلك دائماً مميزة بطريقتك، لكِ القمة ولأَشباهك العَدَم\n\nhappy birthday 🎂\n\nYou always deserve the best ,only what is worthy of you\n  \nFrom Anzi", "intro": "For the December girl", "theme": "silver", "photos": ["assets/photo_01.jpg", "assets/photo_02.jpg", "assets/photo_03.jpg"], "audio": "assets/birthday-audio.ogg"};
+
+const $ = id => document.getElementById(id);
+
+$("personName").textContent = DATA.name || "";
+$("finalName").textContent = DATA.name || "";
+$("introMessage").textContent =
+    DATA.intro || "اليوم نحتفل بحكاية جميلة تستحق أن تُروى.";
+
+$("mainMessage").textContent =
+    DATA.message || "كل عام وأنت بخير، وعامك القادم أجمل.";
+
+$("dateText").textContent = DATA.date || "";
+
+function calculateAge(dateString) {
+    const birth = new Date(dateString + "T12:00:00");
+
+    if (Number.isNaN(birth.getTime())) return "✦";
+
+    const now = new Date();
+
+    let age = now.getFullYear() - birth.getFullYear();
+
+    const birthdayNotReached =
+        now.getMonth() < birth.getMonth() ||
+        (
+            now.getMonth() === birth.getMonth() &&
+            now.getDate() < birth.getDate()
+        );
+
+    if (birthdayNotReached) age--;
+
+    return age >= 0 ? age : "✦";
+}
+
+$("ageNumber").textContent = calculateAge(DATA.date);
+
+const gallery = $("gallery");
+
+if (DATA.photos && DATA.photos.length) {
+    DATA.photos.forEach((url) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "ذكرى";
+        img.loading = "lazy";
+
+        item.appendChild(img);
+
+        item.addEventListener("click", () => {
+            $("lightboxImage").src = url;
+            $("lightbox").classList.add("show");
+        });
+
+        gallery.appendChild(item);
+    });
+} else {
+    gallery.innerHTML =
+        '<div class="no-photos">بعض الذكريات لا تحتاج إلى صورة.</div>';
+}
+
+$("closeLightbox").addEventListener("click", () => {
+    $("lightbox").classList.remove("show");
+});
+
+$("lightbox").addEventListener("click", (event) => {
+    if (event.target === $("lightbox")) {
+        $("lightbox").classList.remove("show");
+    }
+});
+
+$("blowButton").addEventListener("click", () => {
+    $("cake").classList.add("off");
+    $("cakeNote").textContent =
+        "أُطفئت الشمعة... نتمنى أن تتحقق أمنيتك.";
+    $("blowButton").textContent = "تم إطلاق الأمنية ✦";
+    $("blowButton").disabled = true;
+});
+
+if (DATA.audio) {
+    $("audioElement").src = DATA.audio;
+} else {
+    $("audioSection").style.display = "none";
+}
+
+/* حركة GSAP إن كانت المكتبة متاحة */
+if (window.gsap) {
+    gsap.from(".hero-content > *", {
+        opacity:0,
+        y:35,
+        duration:1.2,
+        stagger:.15,
+        ease:"power3.out"
+    });
+
+    gsap.utils.toArray("section").forEach(section => {
+        gsap.from(section.querySelectorAll(".section-top, .message-card, .age-number, .gallery-item, .cake-stage, .audio-player, .final-inner"), {
+            opacity:0,
+            y:35,
+            duration:1,
+            stagger:.12,
+            ease:"power2.out",
+            scrollTrigger:undefined,
+            scrollTrigger: {
+                trigger:section,
+                start:"top 80%",
+                once:true
+            }
+        });
+    });
+}
+
+/* جسيمات ثلاثية الأبعاد عبر Three.js */
+(async function(){
+    const canvas = $("particles");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    try {
+        const THREE = await import(
+            "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+        );
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            65,
+            window.innerWidth / window.innerHeight,
+            .1,
+            100
+        );
+
+        camera.position.z = 20;
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha:true,
+            antialias:false
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio || 1, 1.5)
+        );
+
+        renderer.setSize(
+            window.innerWidth,
+            window.innerHeight
+        );
+
+        const count = window.innerWidth < 600 ? 350 : 650;
+
+        const positions = new Float32Array(count * 3);
+
+        for (let i=0; i<count; i++) {
+            positions[i*3] = (Math.random()-.5)*45;
+            positions[i*3+1] = (Math.random()-.5)*35;
+            positions[i*3+2] = (Math.random()-.5)*25;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+
+        geometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(positions,3)
+        );
+
+        const material = new THREE.PointsMaterial({
+            color:0xd9d9d9,
+            size:.055,
+            transparent:true,
+            opacity:.65
+        });
+
+        const points = new THREE.Points(geometry,material);
+
+        scene.add(points);
+
+        let animationFrame;
+
+        function animate() {
+            animationFrame = requestAnimationFrame(animate);
+
+            points.rotation.y += .00035;
+            points.rotation.x += .00012;
+
+            renderer.render(scene,camera);
+        }
+
+        animate();
+
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth/window.innerHeight;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(
+                window.innerWidth,
+                window.innerHeight
+            );
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                cancelAnimationFrame(animationFrame);
+            } else {
+                animate();
+            }
+        });
+
+    } catch (error) {
+        console.log("3D background unavailable:",error);
+    }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+
+</body>
+</html>
